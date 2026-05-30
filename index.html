@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise for You!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f172a;
+            font-family: 'Segoe UI', 'Pyidaungsu', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            filter: blur(100px);
+            z-index: 0;
+            animation: move 10s infinite alternate;
+        }
+        body::before { background: #ff4757; top: 10%; left: 10%; }
+        body::after { background: #5352ed; bottom: 10%; right: 10%; animation-delay: -5s; }
+
+        @keyframes move { from { transform: translate(0, 0); } to { transform: translate(80px, 80px); } }
+
+        .container { z-index: 10; width: 90%; max-width: 400px; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            color: #ffffff;
+            transition: all 0.5s ease;
+        }
+
+        /* Photo Display Area (Hidden initially) */
+        #photo-area {
+            display: none;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 4px solid #ff4757;
+            padding: 5px;
+            box-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+            animation: zoomIn 0.8s ease;
+        }
+
+        #photo-area img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .icon-box {
+            font-size: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+
+        h1 { font-size: 26px; margin-bottom: 15px; color: #fff; }
+        p { font-size: 15px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; }
+
+        /* Wishes specifically for Grade 12 */
+        #exam-wish {
+            display: none;
+            color: #ffeb3b;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 15px;
+            padding: 10px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn-celebrate {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 10px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        @keyframes zoomIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes fadeInUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="glass-card">
+            <div id="photo-area">
+                <img src="image_740188.jpg" alt="Birthday Girl">
+            </div>
+
+            <div class="icon-box" id="gift-icon">🎁</div>
+            <h1 id="title">Happy Birthday!</h1>
+            <p id="msg">မင်းရဲ့မွေးနေ့ကစပြီး နောက်နောင်နှစ်ပေါင်းများစွာတိုင် အောင်မြင်ပျော်ရွှင်တဲ့ နေ့ရက်များကို ပိုင်ဆိုင်နိုင်ပါစေ။</p>
+            
+            <div id="exam-wish">
+                📚 Grade 12 စာမေးပွဲကြီးကိုလည်း ဂုဏ်ထူးတွေအများကြီးနဲ့ ထူးထူးချွန်ချွန် အောင်မြင်ပါစေလို့ ဆုတောင်းပေးပါတယ်။ Fighting! 🌟
+            </div>
+
+            <button class="btn-celebrate" id="btn" onclick="celebrate()">Surprise ကိုဖွင့်ကြည့်ပါ ✨</button>
+        </div>
+    </div>
+
+    <script>
+        function celebrate() {
+            // Confetti Effect
+            const count = 200;
+            const defaults = { origin: { y: 0.7 }, zIndex: 999 };
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, { particleCount: Math.floor(count * particleRatio) }));
+            }
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+
+            // UI Changes
+            document.getElementById('gift-icon').style.display = 'none';
+            document.getElementById('photo-area').style.display = 'block';
+            document.getElementById('exam-wish').style.display = 'block';
+            
+            document.getElementById('title').innerText = "Happy Birthday, Shwe Yi Phyo Oo!🎓";
+            document.getElementById('msg').innerText = "Keep shining and chasing your dreams.";
+            document.getElementById('btn').style.display = 'none';
+
+            // Photo Link ပြောင်းရန် (ဥပမာ)
+            // document.getElementById('friend-img').src = "photo_folder/her_image.jpg";
+        }
+    </script>
+</body>
+</html>
